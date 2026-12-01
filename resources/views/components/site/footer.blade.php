@@ -1,7 +1,7 @@
 @props(['current' => null])
 
 <footer class="site-footer">
-    <a class="brand" href="{{ $current === 'home' ? '#home' : route('home') }}"><span class="brand-mark">JW<span>.</span></span><span class="brand-name">JACQUELINE WANJIKU<br />WAIHENYA</span></a>
+    <x-site.brand :href="$current === 'home' ? '#home' : route('home')" />
     <p>JUSTICE - SERVICE - COURAGE</p>
     <nav class="footer-social" aria-label="Social media">
         <a href="https://www.facebook.com/jacqueline.waihenya" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.23.2 2.23.2v2.46H15.2c-1.25 0-1.64.78-1.64 1.58V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/></svg><span class="sr-only">Facebook</span></a>
