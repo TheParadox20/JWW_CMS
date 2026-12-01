@@ -16,6 +16,14 @@ trait HasComments
     }
 
     /**
+     * Identifies this record's comment thread in forms, anchors and flashed status messages.
+     */
+    public function discussionKey(): string
+    {
+        return $this->getMorphClass().'-'.$this->getKey();
+    }
+
+    /**
      * Approved top-level comments, oldest first, with their approved replies.
      *
      * @return MorphMany<Comment, $this>

@@ -271,6 +271,10 @@
   border: 1px solid var(--rule);
   font: 700 .8125rem/1.2 DejaVu, sans-serif;
 }
+.share-button { cursor: pointer; }
+.share-button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.share-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.share-button [data-share-label] { min-width: 5.5ch; text-align: left; }
 .discussion {
   color: var(--ink);
   border-top: 2px solid var(--ink);
@@ -304,15 +308,19 @@
   gap: .65rem;
   margin-bottom: 1.5rem;
 }
+.comment-composer input,
 .comment-composer textarea {
   display: block;
   width: 100%;
-  min-height: 4.5rem;
-  resize: vertical;
   border: 1px solid #989893;
   padding: .75rem .9rem;
   background: #ffffff70;
   font: inherit;
+}
+.comment-composer input { max-width: 20rem; }
+.comment-composer textarea {
+  min-height: 4.5rem;
+  resize: vertical;
 }
 .comment-composer button {
   justify-self: end;
@@ -350,7 +358,22 @@
   padding: .35rem 0;
 }
 .comment-reply .comment-composer { margin: .5rem 0; }
-.comment-reply summary:focus-visible, .comment-composer textarea:focus-visible {
+.comment-composer button:hover { background: var(--accent); }
+.comment-notice {
+  margin: 0 0 1.25rem;
+  padding: .75rem .9rem;
+  border-left: 2px solid var(--accent);
+  background: #f2e6e2;
+  font-size: .9375rem;
+}
+.comment-errors {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #ab1820;
+  font-size: .875rem;
+}
+.comment-reply summary:focus-visible, .comment-composer input:focus-visible, .comment-composer textarea:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

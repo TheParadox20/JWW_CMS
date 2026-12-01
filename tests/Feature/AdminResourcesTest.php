@@ -36,7 +36,7 @@ test('every admin screen renders', function (string $path) {
     Article::factory()->openLetter()->create();
     GalleryPhoto::factory()->create();
     Video::factory()->withPoster()->create();
-    Comment::factory()->pending()->create();
+    Comment::factory()->hidden()->create();
 
     $this->get($path)->assertSuccessful();
 })->with([
@@ -180,11 +180,11 @@ test('a video can be created with a new poster uploaded inline', function () {
         ->and($poster->width)->toBe(1280);
 });
 
-test('comments can be approved and hidden', function () {
-    $comment = Comment::factory()->pending()->create();
+test('hidden comments can be shown again and visible ones hidden', function () {
+    $comment = Comment::factory()->hidden()->create();
 
     Livewire::test(ManageComments::class)
-        ->callAction(TestAction::make('approve')->table($comment));
+        ->callAction(TestAction::make('show')->table($comment));
     expect($comment->refresh()->is_approved)->toBeTrue();
 
     Livewire::test(ManageComments::class)

@@ -1,4 +1,18 @@
-<x-layouts.site title="Waihenya Briefs | Jacqueline Wanjiku Waihenya" description="Waihenya Briefs: videos from Jacqueline Wanjiku Waihenya on justice, leadership and the journey towards stronger institutions." body-class="editorial-site briefs-site" current="videos">
+@php
+    $sharedVideo ??= null;
+@endphp
+
+<x-layouts.site
+    :title="$sharedVideo ? $sharedVideo->title.' | Waihenya Briefs' : 'Waihenya Briefs | Jacqueline Wanjiku Waihenya'"
+    :description="$sharedVideo?->description ?? 'Waihenya Briefs: videos from Jacqueline Wanjiku Waihenya on justice, leadership and the journey towards stronger institutions.'"
+    :share-title="$sharedVideo?->title"
+    :share-type="$sharedVideo ? 'video.other' : 'website'"
+    :share-image="$sharedVideo?->posterAsset?->url"
+    :share-image-alt="$sharedVideo?->posterAsset ? ($sharedVideo->posterAsset->alt ?? $sharedVideo->title) : null"
+    :canonical-url="$sharedVideo ? route('videos.show', $sharedVideo) : route('videos')"
+    body-class="editorial-site briefs-site"
+    current="videos"
+>
       <section class="briefs-intro">
         <div class="briefs-inner">
           <div class="section-label"><span class="label-dash"></span> WATCH &amp; LISTEN</div>
@@ -21,22 +35,24 @@
           </form>
           <div class="briefs-list">
             @foreach ($videos as $video)
-            <article class="brief-card">
+            @php
+                $isDiscussionOpen = session('comment_posted_on') === $video->discussionKey()
+                    || str_starts_with((string) old('form'), 'comment-form-'.$video->discussionKey());
+            @endphp
+            <article class="brief-card" id="video-{{ $video->slug }}" @if ($sharedVideo?->is($video)) data-scroll-into-view @endif>
               <div class="brief-player"><x-videos.player :video="$video" /></div>
               <div class="brief-description"><p class="briefs-kicker">{{ $video->category }}@if ($video->duration_label) <span>·</span> {{ $video->duration_label }}@endif</p><h3>{{ $video->title }}</h3>@if ($video->description)<p>{{ $video->description }}</p>@endif<div class="brief-author">JACQUELINE WANJIKU WAIHENYA<br /><span>ADVOCATE OF THE HIGH COURT OF KENYA</span></div>
                 <div class="brief-actions">
-                  <button type="button" class="brief-comments" aria-expanded="false" aria-controls="discussion-{{ $video->slug }}">
+                  <button type="button" class="brief-comments" aria-expanded="{{ $isDiscussionOpen ? 'true' : 'false' }}" aria-controls="discussion-{{ $video->slug }}">
                     <span class="brief-comment-icon">
                       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/></svg>
                       <sup class="brief-comment-count"></sup>
                     </span>
                     Comments<span class="sr-only"> on {{ $video->title }}</span></button>
-                  <button type="button" disabled>
-                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M5 13v7h14v-7"/></svg>
-                    Share<span class="sr-only"> {{ $video->title }}</span></button>
+                  <x-share-button :url="route('videos.show', $video)" :title="$video->title" :text="$video->description" :label="$video->title" />
                 </div>
               </div>
-              <x-comments.discussion :comments="$video->commentThreads" :count="$video->approved_comments_count" :slug="$video->slug" heading="h4" collapsible />
+              <x-comments.discussion :commentable="$video" :comments="$video->commentThreads" :count="$video->approved_comments_count" heading="h4" collapsible />
             </article>
             @endforeach
           </div>

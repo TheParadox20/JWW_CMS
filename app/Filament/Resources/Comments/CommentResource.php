@@ -43,18 +43,6 @@ class CommentResource extends Resource
         return false;
     }
 
-    public static function getNavigationBadge(): ?string
-    {
-        $pending = Comment::query()->where('is_approved', false)->count();
-
-        return $pending > 0 ? (string) $pending : null;
-    }
-
-    public static function getNavigationBadgeTooltip(): ?string
-    {
-        return 'Awaiting approval';
-    }
-
     public static function form(Schema $schema): Schema
     {
         return $schema
@@ -68,7 +56,7 @@ class CommentResource extends Resource
                     ->rows(4)
                     ->columnSpanFull(),
                 Toggle::make('is_approved')
-                    ->label('Approved and shown on the site'),
+                    ->label('Visible on the site'),
             ]);
     }
 
@@ -101,7 +89,7 @@ class CommentResource extends Resource
                     })
                     ->openUrlInNewTab(),
                 IconColumn::make('is_approved')
-                    ->label('Approved')
+                    ->label('Visible')
                     ->boolean(),
                 TextColumn::make('created_at')
                     ->label('Posted')
@@ -110,14 +98,14 @@ class CommentResource extends Resource
             ])
             ->filters([
                 TernaryFilter::make('is_approved')
-                    ->label('Approved'),
+                    ->label('Visible'),
                 SelectFilter::make('commentable_type')
                     ->label('On')
                     ->options(['article' => 'Articles', 'video' => 'Videos']),
             ])
             ->recordActions([
-                Action::make('approve')
-                    ->icon(Heroicon::OutlinedCheck)
+                Action::make('show')
+                    ->icon(Heroicon::OutlinedEye)
                     ->color('success')
                     ->visible(fn (Comment $record): bool => ! $record->is_approved)
                     ->action(fn (Comment $record) => $record->update(['is_approved' => true])),
@@ -131,8 +119,8 @@ class CommentResource extends Resource
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    BulkAction::make('approve')
-                        ->icon(Heroicon::OutlinedCheck)
+                    BulkAction::make('show')
+                        ->icon(Heroicon::OutlinedEye)
                         ->action(fn (Collection $records) => Comment::whereKey($records->modelKeys())->update(['is_approved' => true]))
                         ->deselectRecordsAfterCompletion(),
                     BulkAction::make('hide')

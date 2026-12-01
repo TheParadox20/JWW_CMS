@@ -28,7 +28,7 @@ class CommentFactory extends Factory
         ];
     }
 
-    public function pending(): static
+    public function hidden(): static
     {
         return $this->state(['is_approved' => false]);
     }

@@ -2,10 +2,8 @@
     $isOpenLetter = $article->isOpenLetter();
 @endphp
 
-<x-layouts.site :title="$article->page_title" :description="$article->meta_description ?? $article->subtitle" body-class="editorial-site" current="blog">
-    <div class="article-bar"><a href="{{ route('blogs.index') }}">All blog articles</a>@if ($article->pdfAsset)<a href="{{ $article->pdfAsset->url }}" target="_blank" rel="noopener">Read original PDF</a>@endif<button type="button" class="article-share" aria-label="Share article" disabled>
-        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M5 13v7h14v-7"/></svg>Share
-    </button></div>
+<x-layouts.site :title="$article->page_title" :description="$article->meta_description ?? $article->subtitle" body-class="editorial-site" current="blog" :share-title="$article->title" share-type="article" :published-at="$article->published_at" :canonical-url="route('blog.show', $article)">
+    <div class="article-bar"><a href="{{ route('blogs.index') }}">All blog articles</a>@if ($article->pdfAsset)<a href="{{ $article->pdfAsset->url }}" target="_blank" rel="noopener">Read original PDF</a>@endif<x-share-button class="article-share" :url="route('blog.show', $article)" :title="$article->title" :text="$article->subtitle" label="this article" /></div>
 
     <div class="paper-stack">
         @foreach ($article->body_pages as $page)
@@ -20,7 +18,7 @@
         @endforeach
     </div>
 
-    <x-comments.discussion :comments="$article->commentThreads" :count="$article->approved_comments_count" :slug="$article->slug" />
+    <x-comments.discussion :commentable="$article" :comments="$article->commentThreads" :count="$article->approved_comments_count" />
 
     @if ($isOpenLetter)
         <div class="article-end"><span>THE BLOG / OPEN LETTER</span><a href="{{ route('blogs.index') }}">Return to the blog</a></div>

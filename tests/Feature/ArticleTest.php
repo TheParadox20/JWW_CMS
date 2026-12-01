@@ -41,16 +41,16 @@ test('the newest article is featured when none is flagged', function () {
         ->assertSeeInOrder(['class="feature-article"', 'Newest piece', 'class="journal-more"', 'Older piece'], escape: false);
 });
 
-test('only approved comments are shown and counted', function () {
+test('hidden comments are not shown or counted', function () {
     $article = Article::factory()->create();
     $approved = Comment::factory()->for($article, 'commentable')->create(['author_name' => 'Amina M.']);
     Comment::factory()->for($article, 'commentable')->create(['parent_id' => $approved->id, 'author_name' => 'Daniel K.']);
-    Comment::factory()->for($article, 'commentable')->pending()->create(['author_name' => 'Pending P.']);
+    Comment::factory()->for($article, 'commentable')->hidden()->create(['author_name' => 'Hidden H.']);
 
     $this->get(route('blog.show', $article))
         ->assertSee('Comments <span>(2)</span>', escape: false)
         ->assertSeeInOrder(['Amina M.', 'comment-replies', 'Daniel K.'], escape: false)
-        ->assertDontSee('Pending P.');
+        ->assertDontSee('Hidden H.');
 });
 
 test('open letters show their date, page numbers and PDF link', function () {

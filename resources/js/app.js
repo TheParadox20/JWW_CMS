@@ -15,6 +15,78 @@ document.querySelectorAll('.site-nav a').forEach((link) => {
 })
 
 
+// Remember the commenter's name in this browser so it is filled in next time.
+// Storage can be unavailable (e.g. some private browsing modes), so failures are ignored.
+const commentAuthorKey = 'jww.commentAuthorName'
+const readCommentAuthor = () => {
+  try { return localStorage.getItem(commentAuthorKey) ?? '' } catch { return '' }
+}
+
+document.querySelectorAll('.comment-composer').forEach((form) => {
+  const nameInput = form.elements.author_name
+  if (!nameInput) return
+  if (!nameInput.value) nameInput.value = readCommentAuthor()
+  form.addEventListener('submit', () => {
+    const name = nameInput.value.trim()
+    try {
+      if (name) localStorage.setItem(commentAuthorKey, name)
+    } catch {}
+  })
+})
+
+// Share buttons: the device's share sheet where available (most phones), otherwise copy the link.
+const copyText = async (text) => {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text)
+    return
+  }
+  const field = Object.assign(document.createElement('textarea'), { value: text, readOnly: true })
+  field.style.cssText = 'position:fixed;opacity:0'
+  document.body.append(field)
+  field.select()
+  const copied = document.execCommand('copy')
+  field.remove()
+  if (!copied) throw new Error('Copy failed')
+}
+
+document.querySelectorAll('[data-share-url]').forEach((button) => {
+  const label = button.querySelector('[data-share-label]')
+  const status = button.nextElementSibling?.matches('[data-share-status]') ? button.nextElementSibling : null
+  const { shareUrl: url, shareTitle: title, shareText: text } = button.dataset
+  let resetTimer
+
+  const announce = (message) => {
+    label.textContent = message
+    if (status) status.textContent = message
+    clearTimeout(resetTimer)
+    resetTimer = setTimeout(() => {
+      label.textContent = 'Share'
+      if (status) status.textContent = ''
+    }, 2500)
+  }
+
+  button.disabled = false
+  button.addEventListener('click', async () => {
+    const data = { title, url, ...(text ? { text } : {}) }
+    if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+      try {
+        await navigator.share(data)
+        return
+      } catch (error) {
+        if (error.name === 'AbortError') return
+      }
+    }
+    try {
+      await copyText(url)
+      announce('Link copied')
+    } catch {
+      window.prompt('Copy this link:', url)
+    }
+  })
+})
+
+document.querySelector('[data-scroll-into-view]')?.scrollIntoView({ block: 'start' })
+
 document.querySelectorAll('.brief-comments').forEach((button) => {
   const discussion = document.getElementById(button.getAttribute('aria-controls'))
   const count = discussion.querySelectorAll('.comment').length

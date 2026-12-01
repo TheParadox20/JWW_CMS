@@ -21,6 +21,15 @@ class Comment extends Model
     use HasFactory;
 
     /**
+     * Comments are visible as soon as they are posted; admins can hide them later.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'is_approved' => true,
+    ];
+
+    /**
      * @return MorphTo<Model, $this>
      */
     public function commentable(): MorphTo
