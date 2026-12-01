@@ -12,6 +12,9 @@ test('pages without their own preview use the site defaults', function () {
         ->assertSee('<meta property="og:url" content="'.route('home').'" />', escape: false)
         ->assertSee('<meta property="og:title" content="Jacqueline Wanjiku Waihenya | Advancing Sustainable Justice" />', escape: false)
         ->assertSee('<meta property="og:image" content="'.asset('assets/og-image.jpg').'" />', escape: false)
+        ->assertSee('<meta property="og:image:type" content="image/jpeg" />', escape: false)
+        ->assertSee('<meta property="og:image:width" content="1200" />', escape: false)
+        ->assertSee('<meta property="og:image:height" content="630" />', escape: false)
         ->assertSee('<meta name="twitter:card" content="summary_large_image" />', escape: false);
 });
 
@@ -47,6 +50,9 @@ test('each video has a shareable page that previews that video', function () {
         ->assertSee('<meta property="og:url" content="'.route('videos.show', $video).'" />', escape: false)
         ->assertSee('<meta property="og:description" content="Get to know Jacqueline." />', escape: false)
         ->assertSee('<meta property="og:image" content="'.$video->posterAsset->url.'" />', escape: false)
+        ->assertSee('<meta property="og:image:type" content="image/webp" />', escape: false)
+        ->assertSee('<meta property="og:image:width" content="1400" />', escape: false)
+        ->assertSee('<meta property="og:image:height" content="933" />', escape: false)
         ->assertSee('Another brief')
         ->getContent();
 

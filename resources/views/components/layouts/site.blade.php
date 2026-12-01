@@ -6,6 +6,9 @@
     'shareTitle' => null,
     'shareImage' => null,
     'shareImageAlt' => null,
+    'shareImageWidth' => null,
+    'shareImageHeight' => null,
+    'shareImageType' => null,
     'shareType' => 'website',
     'canonicalUrl' => null,
     'publishedAt' => null,
@@ -14,7 +17,12 @@
 @php
     $canonicalUrl ??= url()->current();
     $shareTitle ??= $title;
-    $shareImage ??= asset('assets/og-image.jpg');
+    if ($shareImage === null) {
+        $shareImage = asset('assets/og-image.jpg');
+        $shareImageWidth = 1200;
+        $shareImageHeight = 630;
+        $shareImageType = 'image/jpeg';
+    }
     $shareImageAlt ??= 'HOPE poster featuring an illustration of Jacqueline Wanjiku Waihenya';
 @endphp
 
@@ -40,6 +48,14 @@
             <meta property="og:description" content="{{ $description }}" />
         @endif
         <meta property="og:image" content="{{ $shareImage }}" />
+        @if ($shareImageType)
+            <meta property="og:image:type" content="{{ $shareImageType }}" />
+        @endif
+        @if ($shareImageWidth && $shareImageHeight)
+            {{-- Declared dimensions let Facebook and WhatsApp show the image on a link's very first share. --}}
+            <meta property="og:image:width" content="{{ $shareImageWidth }}" />
+            <meta property="og:image:height" content="{{ $shareImageHeight }}" />
+        @endif
         <meta property="og:image:alt" content="{{ $shareImageAlt }}" />
         @if ($publishedAt)
             <meta property="article:published_time" content="{{ $publishedAt->toIso8601String() }}" />
