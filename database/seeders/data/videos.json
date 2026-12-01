@@ -1,0 +1,64 @@
+[
+  {
+    "slug": "campaign-introduction",
+    "title": "Campaign introduction",
+    "category": "INTRODUCTION",
+    "duration_label": "1 MIN 47 SEC",
+    "description": "Get to know Jacqueline Wanjiku Waihenya and the journey behind her commitment to justice and service.",
+    "video": "Campaign_Intro.mp4",
+    "poster": "campaign-intro-poster.jpg",
+    "accessible_label": "Campaign introduction by Jacqueline Wanjiku Waihenya",
+    "comments": [
+      {
+        "author_name": "Amina M.",
+        "body": "I would love to hear more about the first case that drew you to this work.",
+        "days_ago": 1,
+        "replies": [
+          {
+            "author_name": "Daniel K.",
+            "body": "That would make a good topic for the next brief, especially for students starting out.",
+            "days_ago": 1,
+            "replies": []
+          }
+        ]
+      },
+      {
+        "author_name": "Grace N.",
+        "body": "The short format works for me. I could watch the whole introduction on my commute.",
+        "days_ago": 0,
+        "replies": []
+      }
+    ]
+  },
+  {
+    "slug": "judiciary-video",
+    "title": "State of the Judiciary",
+    "category": "WAIHENYA BRIEFS",
+    "duration_label": null,
+    "description": null,
+    "video": "State_Of_Judiciary.mp4",
+    "poster": null,
+    "accessible_label": "State of the Judiciary video",
+    "comments": [
+      {
+        "author_name": "Amina M.",
+        "body": "Could the next video walk through one of the figures from the report?",
+        "days_ago": 1,
+        "replies": [
+          {
+            "author_name": "Daniel K.",
+            "body": "The waiting time for a hearing would be a good place to start.",
+            "days_ago": 1,
+            "replies": []
+          }
+        ]
+      },
+      {
+        "author_name": "Grace N.",
+        "body": "I appreciated having the open letter to read alongside this video.",
+        "days_ago": 0,
+        "replies": []
+      }
+    ]
+  }
+]
