@@ -31,7 +31,7 @@ class AssetForm
                 ->directory(fn (): string => count($kinds) === 1 ? $kinds[0]->directory() : 'uploads')
                 ->visibility('public')
                 ->acceptedFileTypes(collect($kinds)->flatMap->acceptedMimeTypes()->all())
-                ->maxSize(204800)
+                ->maxSize(512000)
                 ->storeFileNamesIn('original_name')
                 ->previewable()
                 ->downloadable()
