@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Articles\Schemas;
 use App\Enums\ArticleType;
 use App\Enums\AssetKind;
 use App\Filament\Resources\Assets\Components\AssetPicker;
+use Filament\Actions\Action;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
@@ -17,6 +18,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Str;
 
 class ArticleForm
@@ -185,7 +187,14 @@ class ArticleForm
                 DateTimePicker::make('published_at')
                     ->label('Publish date')
                     ->seconds(false)
-                    ->helperText('Leave empty to keep as a draft. A future date schedules it.'),
+                    ->suffixAction(
+                        Action::make('setPublishDateToNow')
+                            ->label('Now')
+                            ->icon(Heroicon::OutlinedClock)
+                            ->tooltip('Set to the current time')
+                            ->action(fn (Set $set) => $set('published_at', now()->toDateTimeString())),
+                    )
+                    ->helperText('Nairobi time. Leave empty to keep as a draft; a future date schedules it.'),
                 Toggle::make('is_featured')
                     ->label('Feature on the blog page')
                     ->helperText('The newest featured article leads the blog page.'),

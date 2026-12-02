@@ -42,9 +42,12 @@ class Article extends Model
         $query->whereNotNull('published_at')->where('published_at', '<=', now());
     }
 
+    /**
+     * Matches the published() scope: live from the moment its publish date is reached.
+     */
     public function isPublished(): bool
     {
-        return $this->published_at !== null && $this->published_at->isPast();
+        return $this->published_at !== null && ! $this->published_at->isFuture();
     }
 
     public function isOpenLetter(): bool

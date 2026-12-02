@@ -31,7 +31,7 @@ test('article pages describe the article to link previews', function () {
         ->assertSee('<meta property="og:type" content="article" />', escape: false)
         ->assertSee('<meta property="og:title" content="Leadership that earns trust" />', escape: false)
         ->assertSee('<meta property="og:description" content="Accountability as a daily practice" />', escape: false)
-        ->assertSee('<meta property="article:published_time" content="2026-11-20T09:00:00+00:00" />', escape: false)
+        ->assertSee('<meta property="article:published_time" content="2026-11-20T09:00:00+03:00" />', escape: false)
         ->assertSee('data-share-url="'.route('blog.show', $article).'"', escape: false)
         ->assertSee('data-share-title="Leadership that earns trust"', escape: false);
 });
